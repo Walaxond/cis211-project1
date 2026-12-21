@@ -85,6 +85,22 @@ def planner_page():
     st.write(f"Remaining budget: ${remaining:.2f}")
     st.write("Within budget" if remaining >= 0 else "Over budget")
 
+    with st.expander("How this estimate works"):
+        st.write(
+            "For 50 or more attendees, the refreshment subtotal receives a 10% "
+            "discount. For example, 50 Basic attendees have a $100.00 refreshment "
+            "subtotal and a $10.00 discount."
+        )
+        st.write(
+            "The room fee is fixed by the selected room and is not changed by the "
+            "attendee count or refreshment discount."
+        )
+        st.write(
+            "Remaining budget equals the entered budget minus the total estimate. "
+            "A zero remaining balance means the estimate uses the full budget exactly, "
+            "so the status is **Within budget**."
+        )
+
     components = {
         "Component": ["Refreshments after discount", "Room"],
         "Cost ($)": [
