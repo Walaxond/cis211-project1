@@ -11,26 +11,90 @@ st.set_page_config(page_title="Learning Portfolio", layout="centered")
 def home_page():
     st.title("Learning Portfolio")
     st.caption("Student demonstration. Use a fictional persona or a public alias.")
-    # TODO 3: Add your introduction, a list of at least four skills displayed
-    # with a loop, and a profile dictionary with three labeled key-value pairs.
-    st.info("Starter Home page: replace this message with your content.")
+    st.write(
+        "I am W. Dortil, a learner building foundational skills in Python and "
+        "interactive web development. I enjoy turning programming concepts into "
+        "clear, useful projects."
+    )
+
+    st.subheader("Skills")
+    skills = ["Python fundamentals", "Problem solving", "Google Colab", "Streamlit"]
+    for skill in skills:
+        st.write(f"- {skill}")
+
+    st.subheader("Profile")
+    profile = {
+        "Public alias": "W. Dortil",
+        "Course": "CIS 211",
+        "Focus": "Python and Streamlit",
+    }
+    for label, value in profile.items():
+        st.write(f"**{label}:** {value}")
 
 
 def coursework_page():
     st.title("Coursework Showcase")
-    # TODO 4: Describe two earlier CIS 211 labs. Explain the purpose, relevant
-    # Python/Streamlit concepts, and what YOU learned. Do not expose grades.
-    st.info("Starter Coursework page: add two accurate lab descriptions.")
+    st.subheader("Lab 3: Foundational Python")
+    st.write(
+        "Lab 3 gave me practice with foundational Python concepts in Google Colab "
+        "and helped me understand how code, output, and text work together in a "
+        "notebook. I learned to complete the assignment in Colab, download the "
+        "notebook, and submit the required files through Brightspace. I also "
+        "practiced returning to Brightspace to review feedback and confirm the "
+        "workflow was complete."
+    )
+
+    st.subheader("Lab 5: Streamlit Navigation")
+    st.write(
+        "Lab 5 focused on building a multi-page Streamlit application with "
+        "navigation and interactive controls. I practiced connecting pages to "
+        "user input and using Streamlit widgets to make an interface respond "
+        "dynamically. This lab helped me understand how to organize application "
+        "code across pages and test each page as part of a complete workflow."
+    )
 
 
 def planner_page():
     st.title("Campus Event Budget Planner")
-    st.caption("Fictional estimate only. No bookings, payments, or records are saved by this app.")
-    # TODO 5: Add attendees, package, room, budget, and show-chart controls.
-    # TODO 6: Call calculate_event_cost and budget_balance with current inputs.
-    # TODO 7: Show the four cost amounts, remaining budget, and clear status.
-    # TODO 8: Use a table and an optional chart of the two actual cost components.
-    st.info("Starter Planner page: controls and calculations are not implemented yet.")
+    st.caption(
+        "Fictional estimate only. This does not confirm bookings or process payments."
+    )
+
+    attendees = st.number_input(
+        "Attendees", min_value=1, max_value=200, value=20, step=1
+    )
+    package = st.selectbox("Refreshment package", list(REFRESHMENT_PRICES.keys()))
+    room = st.selectbox("Room", list(ROOM_FEES.keys()))
+    budget = st.number_input(
+        "Budget ($)",
+        min_value=0.0,
+        max_value=2000.0,
+        value=100.0,
+        step=0.01,
+        format="%.2f",
+    )
+    show_chart = st.checkbox("Show cost chart", value=True)
+
+    result = calculate_event_cost(attendees, package, room)
+    remaining = budget_balance(budget, result["total"])
+
+    st.write(f"Subtotal: ${result['subtotal']:.2f}")
+    st.write(f"Discount: ${result['discount']:.2f}")
+    st.write(f"Room fee: ${result['room_fee']:.2f}")
+    st.metric("Total estimate", f"${result['total']:.2f}")
+    st.write(f"Remaining budget: ${remaining:.2f}")
+    st.write("Within budget" if remaining >= 0 else "Over budget")
+
+    components = {
+        "Component": ["Refreshments after discount", "Room"],
+        "Cost ($)": [
+            round(result["subtotal"] - result["discount"], 2),
+            result["room_fee"],
+        ],
+    }
+    st.dataframe(components, hide_index=True)
+    if show_chart:
+        st.bar_chart(components, x="Component", y="Cost ($)")
 
 
 # Supplied navigation: these three callbacks are the app's three pages.
