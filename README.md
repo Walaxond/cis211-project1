@@ -21,7 +21,8 @@ Run the calculation checks in another terminal:
 python -m unittest -v test_planner.py
 ```
 
-- https://cis211-project1-5uaazbzkhmzgaewes7uahb.streamlit.app/
+- https://cis211-project1-5uaazbzkhmzgaewes7uahb.streamlit.app/![Uploading image.png…]()
+
 
 - **Purpose & Audience:** Public learning portfolio and Campus Event Budget Planner built for students, faculty, and campus event organizers.
 - **Pages:**
