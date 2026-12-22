@@ -1,13 +1,11 @@
 
-walaxon dortil <walaxon@gmail.com>
-12:12 PM (1 minute ago)
-to me
+
 
 # CIS 211 Project 1 — Learning Portfolio & Event Planner
 
 Public learning portfolio and Campus Event Budget Planner built with Python and Streamlit for CIS 211 Project 1.
 
-- **Live App:** https://streamlit.app
+- **Live App:** https://cis211-project1-5uaazbzkhmzgaewes7uahb.streamlit.app
 - **Purpose & Audience:** Public learning portfolio and Campus Event Budget Planner built for students, faculty, and campus event organizers.
 - **Pages:**
 - **Home:** Introduction, technical skills, and public profile (W. Dortil).
